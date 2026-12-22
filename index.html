@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0b14">
+  <meta name="description" content="A fast algebra arcade. Play a 60-second sprint, take the daily challenge, and learn algebra step by step.">
+  <title>X rush</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/x-rush-logo.png">
+  <link rel="stylesheet" href="styles.css?v=70a0436e1f">
+  <script defer src="story-variants.js?v=d7d6745f57"></script>
+  <script defer src="algebra.js?v=4aec8ccc91"></script>
+  <script defer src="learn-ru.js?v=c764071cce"></script>
+  <script defer src="progress.js?v=f83a0a3e89"></script>
+  <script defer src="battle.js?v=44f8e9ce45"></script>
+  <script defer src="game.js?v=e97bc9c828"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell header-layout">
+      <button type="button" class="brand" data-action="home" aria-label="X rush home">
+        <img class="brand-mark" src="assets/x-rush-logo.png" width="34" height="34" alt="">
+        <span>X rush</span>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button type="button" data-action="home" aria-current="page"><span class="icon gamepad" aria-hidden="true"></span>Play</button>
+        <button type="button" data-action="learn"><span class="icon target" aria-hidden="true"></span>Learn</button>
+        <button type="button" data-action="scores"><span class="icon trophy" aria-hidden="true"></span>Rankings</button>
+        <button type="button" data-action="profile"><span class="icon player-icon" aria-hidden="true"></span>Profile</button>
+        <button type="button" data-action="shop"><span class="icon shop-icon" aria-hidden="true"></span>Shop</button>
+      </nav>
+      <div class="header-controls">
+        <div class="coin-balance"><img src="assets/x-rush-coin.png" width="25" height="25" alt=""><span class="visually-hidden">Coins </span><strong id="coin-count">0</strong></div>
+        <button type="button" class="sound-button" data-action="sound" aria-label="Sound effects" aria-pressed="false" title="Sound effects"><span class="icon speaker" aria-hidden="true"></span><span class="sound-word">Sound off</span></button>
+        <button type="button" class="inbox-button" data-action="inbox" aria-label="Inbox" aria-haspopup="dialog" aria-controls="inbox-dialog" title="Inbox"><span class="icon envelope" aria-hidden="true"></span><span class="inbox-label">Inbox</span><span id="inbox-unread" class="inbox-unread" aria-hidden="true" hidden></span></button>
+      </div>
+    </div>
+  </header>
+  <aside class="shell pages-edition" aria-label="X Rush edition">
+    <p class="pages-edition-en" lang="en">Guest edition · Progress is saved in this browser. <a href="https://x-rush.vercel.app/">Online edition</a></p>
+    <p class="pages-edition-ru" lang="ru">Гостевая версия · Прогресс хранится в этом браузере. <a href="https://x-rush.vercel.app/">Онлайн-версия</a></p>
+  </aside>
+  <main id="main" class="shell" tabindex="-1"></main>
+  <footer class="shell site-footer">
+    <span><span class="footer-mark" aria-hidden="true">×</span> X rush</span>
+    <button class="text-button" type="button" data-action="sources"><span class="sources-label">Curriculum sources</span> <span aria-hidden="true">↗</span></button>
+  </footer>
+  <dialog id="sources" class="dialog" aria-labelledby="sources-title">
+    <div class="dialog-top"><h2 id="sources-title">Curriculum sources</h2><button class="icon-button" type="button" data-action="close-dialog" aria-label="Close">×</button></div>
+    <p id="sources-intro">Original problems follow a progression from prealgebra through Algebra 1.</p>
+    <ul class="source-list">
+      <li><cite>Mathematics: Algebra, Grade 7, Basic Level</cite><span id="sources-book"> by Yuri Makarychev, Nora Mindyuk, Konstantin Neshkov, and Svetlana Suvorova. 16th edition, Prosveshchenie, 2024. The Learning Path follows its six chapters.</span></li>
+      <li><a id="sources-prealgebra" href="https://openstax.org/books/prealgebra-2e/pages/preface" target="_blank" rel="noopener">OpenStax Prealgebra 2e ↗</a></li>
+      <li><a id="sources-algebra" href="https://openstax.org/books/elementary-algebra-2e/pages/preface" target="_blank" rel="noopener">OpenStax Elementary Algebra 2e ↗</a></li>
+      <li><a id="sources-curriculum" href="https://im.kendallhunt.com/HS/students/1/2/learning_targets.html" target="_blank" rel="noopener">Illustrative Mathematics Algebra 1 learning targets ↗</a></li>
+      <li><a id="sources-equations" href="https://brilliant.org/courses/pre-algebra/reasoning-by-balancing/" target="_blank" rel="noopener">Brilliant’s equation-balancing lessons ↗</a></li>
+    </ul>
+  </dialog>
+  <dialog id="drop-dialog" class="dialog drop-dialog" aria-labelledby="drop-title"></dialog>
+  <dialog id="inbox-dialog" class="dialog inbox-dialog" aria-labelledby="inbox-title">
+    <div class="dialog-top"><h2 id="inbox-title">Inbox</h2><button class="icon-button" type="button" data-action="close-inbox" aria-label="Close" autofocus>×</button></div>
+    <div id="inbox-contents"></div>
+  </dialog>
+  <dialog id="share-dialog" class="dialog" aria-labelledby="share-title">
+    <div class="dialog-top"><h2 id="share-title">Share Daily Challenge</h2><button class="icon-button" type="button" data-action="close-share" aria-label="Close">×</button></div>
+    <p id="share-description">Copy this and send it to a friend.</p>
+    <textarea id="share-message" class="share-message" aria-label="Challenge message" readonly></textarea>
+    <button class="button primary" type="button" data-action="copy-share">Copy message</button>
+  </dialog>
+  <dialog id="leave-run-dialog" class="dialog" aria-labelledby="leave-run-title" aria-describedby="leave-run-description">
+    <div class="dialog-top"><h2 id="leave-run-title">Leave this run?</h2></div>
+    <p id="leave-run-description">The clock keeps running. Leaving early discards this run’s score and trophies.</p>
+    <div class="result-actions">
+      <button class="button primary" type="button" data-action="keep-playing" autofocus>Keep playing</button>
+      <button class="button secondary" type="button" data-action="confirm-leave-run">Leave run</button>
+    </div>
+  </dialog>
+  <dialog id="lesson-celebration" class="lesson-celebration" aria-labelledby="lesson-celebration-title"></dialog>
+  <dialog id="prestige-reveal" class="prestige-reveal" aria-labelledby="prestige-reveal-title"></dialog>
+  <div id="announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="shell">Enable JavaScript to play X rush.</p></noscript>
+</body>
+</html>
